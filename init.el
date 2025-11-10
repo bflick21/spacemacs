@@ -93,3 +93,29 @@
     (unless (or (daemonp) (server-running-p))
       (message "Starting a server...")
       (server-start))))
+set-frame-font "DaddyTimeMono Nerd Font Mono" nil t)
+(set-face-attribute 'fixed-pitch nil :font "BigBlueTerm437 Nerd Font Mono 12")
+(add-to-list 'exec-path "C:/Program Files/Git/usr/bin/")
+(setq org-plantuml-jar-path "C:/tools/plantuml/plantuml.jar")
+(org-babel-do-load-languages
+ 'org-babel-load-languages
+ '((plantuml . t)
+   (python . t)
+   (emacs-lisp . t)))
+(defvar bootstrap-version)
+(let ((bootstrap-file
+       (expand-file-name
+        "straight/repos/straight.el/bootstrap.el"
+        (or (bound-and-true-p straight-base-dir)
+            user-emacs-directory)))
+      (bootstrap-version 7))
+  (unless (file-exists-p bootstrap-file)
+    (with-current-buffer
+        (url-retrieve-synchronously
+         "https://raw.githubusercontent.com/radian-software/straight.el/develop/install.el"
+         'silent 'inhibit-cookies)
+      (goto-char (point-max))
+      (eval-print-last-sexp)))
+  (load bootstrap-file nil 'nomessage))
+;; Ensure the package system is aware of installed packages
+
